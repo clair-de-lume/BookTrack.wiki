@@ -1,17 +1,5 @@
 Welcome to the BookTrack wiki!
 
-# Links úteis
-## Tutoriais para criar aplicação web com Ktor
-- [How to Develop a Web Application With Ktor and Thymeleaf](https://betterprogramming.pub/how-to-develop-a-web-application-with-ktor-and-thymeleaf-ccbb23776252)
-- [Creating a static website](https://ktor.io/docs/server-create-static-website.html)
-- [Creating an interactive website](https://ktor.io/docs/server-create-interactive-website.html)
-
-## Banco de dados
-- [Database persistence with Exposed](https://ktor.io/docs/db-persistence.html)
-
-## Ferramentas utilizadas no BookTrack
-- [FreeMarker](https://ktor.io/docs/server-freemarker.html)
-
 # Documentação
 ## Classes
 Dentro do diretório models, temos as seguintes classes:
@@ -64,3 +52,65 @@ Edita ou deleta um comentário já existente do banco COMMENTS.
 Edita ou deleta um livro já existente do banco BOOKS. Além disso, se o usuário estiver colocando um novo comentário, salva esse comentário na tabela COMMENTS.
 
 ## Operações do banco de dados
+### Book CRUD
+```
+fun allBooks(): List<Book>
+```
+Retorna uma lista com todos os livros no banco de dados BOOKS.
+
+```
+fun book(id: Int): Book?
+```
+Retorna o livro o id especificado.
+
+```
+fun addNewBook(title: String, author: String, cover: String, currentPage: Int, page: Boolean, finished: Boolean): Book?
+```
+Adiciona um novo livro ao banco de dados BOOKS. Retorna um objeto do tipo Book, ou null.
+
+```
+fun editBook(title: String, author: String, cover: String, currentPage: Int, page: Boolean, finished: Boolean): Boolean
+```
+Edita um livro já existente no banco de dados BOOKS. Retorna um booleano indicando se operação teve sucesso.
+```
+deleteBook(id: Int): Boolean
+```
+Remove um livro do banco de dados BOOKS. Retorna um booleano indicando se operação teve sucesso.
+
+### Comment CRUD
+```
+fun allBookComments(bookId: Int): List<Comment>
+```
+Retorna uma lista com todos os comentários relacionados ao livro de id ```bookId``` no banco de dados COMMENTS.
+```
+fun comment(id: Int): Comment?
+```
+Retorna o comentário do id especificado.
+```
+fun addNewComment(bookId: Int, content: String): Comment?
+```
+Adiciona um novo comentário ao banco de dados COMMENTS. Retorna um objeto do tipo Comment, ou null.
+```
+fun editComment(id: Int, content: String): Boolean
+```
+Edita um comentário já existente no banco de dados COMMENTS. Retorna um booleano indicando se operação teve sucesso.
+```
+fun deleteComment(id: Int): Boolean
+```
+Remove um comentário do banco de dados COMMENTS. Retorna um booleano indicando se operação teve sucesso.
+```
+fun deleteAllBookComments(bookId: Int): Boolean
+```
+Remove todos os comentário relacionados ao livro de id ```bookId``` do banco de dados COMMENTS. Retorna um booleano indicando se operação teve sucesso.
+
+# Links úteis
+## Tutoriais para criar aplicação web com Ktor
+- [How to Develop a Web Application With Ktor and Thymeleaf](https://betterprogramming.pub/how-to-develop-a-web-application-with-ktor-and-thymeleaf-ccbb23776252)
+- [Creating a static website](https://ktor.io/docs/server-create-static-website.html)
+- [Creating an interactive website](https://ktor.io/docs/server-create-interactive-website.html)
+
+## Banco de dados
+- [Database persistence with Exposed](https://ktor.io/docs/db-persistence.html)
+
+## Ferramentas utilizadas no BookTrack
+- [FreeMarker](https://ktor.io/docs/server-freemarker.html)
