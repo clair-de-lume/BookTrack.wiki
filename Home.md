@@ -14,8 +14,10 @@ Welcome to the BookTrack wiki!
 
 # Documentação
 ## Classes
+Dentro do diretório models, temos as seguintes classes:
+
 ### Book
-A classe Book é a principal classe do webisite e guarda todas as informações necessárias para adicionar/atualizar um livro. A classe Book tem os seguintes atributos:
+A classe Book é a principal classe do website e guarda todas as informações necessárias para adicionar/atualizar um livro. A classe Book tem os seguintes atributos:
 - id: Int (id do livro)
 - title: String (título do livro)
 - author: String (autor do livro)
@@ -31,6 +33,34 @@ A classe comentário está atrelada à classe livro, pois dentro da página de c
 - content: String (o conteúdo do comentário)
 
 ## Rotas
+Dentro do diretório plugins e no arquivo Routing.kt, temos as seguintes rotas:
+(Note que "route("booktrack")" está definido para a maiorias do métodos GET/POST.
 
+### get("/")
+Redireciona para a url "/booktrack". 
+
+### get
+Mostra a página inicial do site, com uma lista de todos os livros já adicionados. 
+
+### get("new")
+Mostra um formulário para adicionar um novo livro.
+
+### post
+Salva um novo livro na tabela BOOKS.
+       
+### get("{id}")
+Mostra a página de um livro específico. Além disso, mostra todos os comentários existentes para aquele livro.
+
+### get("{id}/edit")
+Mostra um formulário para editar um livro já existente.
+
+### get("{id}/{commentId}")
+Mostra um formulário para editar um comentário já existente.
+
+### post("{id}/{commentId}")
+Edita ou deleta um comentário já existente do banco COMMENTS.
+
+### post("{id}")
+Edita ou deleta um livro já existente do banco BOOKS. Além disso, se o usuário estiver colocando um novo comentário, salva esse comentário na tabela COMMENTS.
 
 ## Operações do banco de dados
